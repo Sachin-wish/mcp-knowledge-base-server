@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-knowledge-base"
+version = "0.1.0"
+description = "An MCP server that gives AI assistants searchable access to a company's internal knowledge base (Markdown documents)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+keywords = ["mcp", "model-context-protocol", "knowledge-base", "llm", "ai"]
+dependencies = [
+    "fastmcp>=2.3.0",
+]
+
+[project.scripts]
+mcp-knowledge-base = "mcp_knowledge_base.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_knowledge_base"]
